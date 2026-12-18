@@ -8,109 +8,269 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>إسلام فارس</title>
 <style>
-:root{--green:#123f32;--green2:#1d5b46;--gold:#d8b45a;--cream:#f7f4e9;--ink:#21352e}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
-header{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:26px 18px 22px;text-align:center;border-bottom:4px solid var(--gold)}
-header .mark{font-size:34px;color:var(--gold)}h1{margin:7px 0 5px;font-size:27px}header p{margin:0;color:#e7e1cf}
+:root{--green:#123f32;--green2:#1d5b46;--gold:#d6b76b;--bg:#f5f7f3;--card:#fff;--text:#20352c;--muted:#718078;--line:#e4eae5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+header{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;text-align:center;padding:24px 15px 20px;border-bottom:4px solid var(--gold)}
+header .mark{font-size:32px;color:var(--gold);font-weight:bold}
+header h1{margin:0;font-size:25px}
+header p{margin:3px 0 0;color:#e3eee8;font-size:14px}
 main{max-width:850px;margin:auto;padding:16px}
-.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 18px}
-button,.tab{font:inherit;cursor:pointer}
-.nav button{background:#fff;border:1px solid #e3d9bd;border-radius:14px;padding:14px 8px;color:var(--green);font-weight:bold;box-shadow:0 2px 7px #173b2b10}
-.nav button.active{background:var(--green);color:#fff;border-color:var(--gold)}
-.panel{background:#fff;border:1px solid #e7dfc9;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 4px 14px #173b2b0c}
-h2{font-size:21px;color:var(--green);margin:0 0 12px}.muted{color:#68756f;font-size:13px;line-height:1.8}
-.dhikr{font-size:21px;line-height:2.05;text-align:center;margin:14px 0;color:#1c382d}
-.ref{text-align:center;color:#7b6a3c;font-size:12px}
-.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.primary{background:var(--green);color:#fff;border:0;border-radius:12px;padding:12px 18px}
-.secondary{background:#f6f0df;color:var(--green);border:1px solid #dfd0a7;border-radius:12px;padding:10px 14px}
-.count{font-size:18px;color:var(--green);font-weight:bold;text-align:center;margin:8px}
-.item{border-top:1px solid #eee7d7;padding:14px 0}.item:first-child{border:0}
-.item .dhikr{font-size:19px}.item button{display:block;margin:8px auto 0}
-.bigcount{font-size:54px;text-align:center;color:var(--green);font-weight:bold;margin:12px}
-footer{text-align:center;color:#778078;font-size:12px;padding:20px}
-input{font:inherit;padding:10px;border:1px solid #d9d1bc;border-radius:10px;width:100%}
-@media(min-width:620px){.nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.nav button{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:10px;padding:10px 5px;font-size:13px;font-family:inherit;cursor:pointer}
+.nav button.active{background:var(--green);color:#fff;border-color:var(--green)}
+h2{color:var(--green);font-size:21px;margin:10px 0}
+.intro{color:var(--muted);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0;box-shadow:0 2px 8px #183d2810}
+.dhikr-title{font-weight:bold;color:var(--green);font-size:15px}
+.dhikr-text{font-size:18px;line-height:2.1;margin:10px 0;color:#263d32;white-space:pre-line}
+.meta{font-size:12px;color:var(--muted);margin-top:7px}
+.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.count{min-width:52px;text-align:center;font-weight:bold;color:var(--green);background:#edf4ef;border-radius:9px;padding:5px 10px}
+button{font-family:inherit}
+.action{border:0;border-radius:9px;padding:8px 14px;background:var(--green);color:#fff;font-size:14px;cursor:pointer}
+.action.gold{background:#a9802f}
+.action.light{background:#edf3ee;color:var(--green)}
+.action:disabled{opacity:.55;cursor:default}
+.progress-wrap{background:#e5ece6;height:10px;border-radius:20px;overflow:hidden;margin:10px 0 5px}
+.progress{height:100%;background:var(--gold);transition:width .2s}
+.progress-label{font-size:12px;color:var(--muted)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tasbih{text-align:center;padding:24px 12px}
+.tasbih-number{font-size:55px;color:var(--green);font-weight:bold;margin:12px}
+.tasbih-button{width:145px;height:145px;border-radius:50%;border:8px solid #d8c18a;background:var(--green);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 5px 15px #123f3230}
+.quran-text{font-size:21px;line-height:2.2;text-align:center;color:var(--green)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.notice{background:#fbf7e9;border-right:3px solid var(--gold);padding:10px 12px;border-radius:8px;color:#62532f;font-size:12px;line-height:1.8}
+@media(max-width:620px){main{padding:11px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.dhikr-text{font-size:17px}.nav button{font-size:14px}}
 </style>
 </head>
 <body>
-<header><div class="mark">۞</div><h1>إسلام فارس</h1><p>رفيقك اليومي للذكر والدعاء</p></header>
+<header>
+ <div class="mark">۞</div>
+ <h1>إسلام فارس</h1>
+ <p>للذكر والدعاء والقرآن الكريم</p>
+</header>
 <main>
-<div class="nav" id="nav">
-<button class="active" data-page="morning">أذكار الصباح</button>
-<button data-page="evening">أذكار المساء</button>
-<button data-page="prayer">بعد الصلاة</button>
-<button data-page="sleep">أذكار النوم</button>
-<button data-page="tasbih">السبحة الإلكترونية</button>
-<button data-page="duas">أدعية مختارة</button>
-<button data-page="quran">من القرآن الكريم</button>
-<button data-page="about">عن التطبيق</button>
-</div>
-<section id="content" class="panel" aria-live="polite"></section>
+ <nav class="nav" id="navigation" aria-label="أقسام التطبيق">
+  <button class="active" data-page="morning">أذكار الصباح</button>
+  <button data-page="evening">أذكار المساء</button>
+  <button data-page="prayer">بعد الصلاة</button>
+  <button data-page="sleep">أذكار النوم</button>
+  <button data-page="tasbih">السبحة الإلكترونية</button>
+  <button data-page="duas">أدعية مختارة</button>
+  <button data-page="quran">من القرآن الكريم</button>
+  <button data-page="about">عن التطبيق</button>
+ </nav>
+ <section id="content" aria-live="polite"></section>
 </main>
-<footer>إسلام فارس · يُرجى مراجعة النصوص والأعداد مع مصدر موثوق قبل النشر العام</footer>
+<footer>تطبيق إسلام فارس — نسأل الله القبول والنفع</footer>
 <script>
+"use strict";
+
 const data = {
-morning:{title:"أذكار الصباح",intro:"تُقرأ في الصباح، ويمكنك متابعة كل ذكر وعدد تكراره.",items:[
-["أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير. رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده. رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر.",1,"صحيح مسلم، مع اختلاف يسير في ألفاظ الروايات"],
-["اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.",1,"سنن أبي داود والترمذي"],
-["رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.",3,"سنن أبي داود والترمذي"],
-["سبحان الله وبحمده.",100,"صحيح مسلم"],
-["قل هو الله أحد، وقل أعوذ برب الفلق، وقل أعوذ برب الناس.",3,"سور الإخلاص والفلق والناس؛ تُقرأ كل سورة ثلاث مرات"]
-]},
-evening:{title:"أذكار المساء",intro:"تُقرأ في المساء، مع مراعاة اختلاف وقت المساء في أقوال أهل العلم.",items:[
-["أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير. رب أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها.",1,"صحيح مسلم، مع اختلاف يسير في ألفاظ الروايات"],
-["اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.",1,"سنن أبي داود والترمذي"],
-["رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.",3,"سنن أبي داود والترمذي"],
-["سبحان الله وبحمده.",100,"صحيح مسلم"],
-["قل هو الله أحد، وقل أعوذ برب الفلق، وقل أعوذ برب الناس.",3,"سور الإخلاص والفلق والناس؛ تُقرأ كل سورة ثلاث مرات"]
-]},
-prayer:{title:"أذكار بعد الصلاة",intro:"من الأذكار الثابتة بعد الصلوات المفروضة.",items:[
-["أستغفر الله.",3,"صحيح مسلم"],
-["اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.",1,"صحيح مسلم"],
-["سبحان الله.",33,"صحيح مسلم"],
-["الحمد لله.",33,"صحيح مسلم"],
-["الله أكبر.",33,"صحيح مسلم"],
-["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير.",1,"صحيح مسلم؛ تمام المئة بعد التسبيح والتحميد والتكبير"]
-]},
-sleep:{title:"أذكار النوم",intro:"أذكار وأدعية تقال عند النوم.",items:[
-["باسمك اللهم أموت وأحيا.",1,"صحيح البخاري"],
-["اللهم قني عذابك يوم تبعث عبادك.",3,"سنن أبي داود والترمذي"],
-["اللهم أسلمت نفسي إليك، وفوضت أمري إليك، ووجهت وجهي إليك، وألجأت ظهري إليك، رغبة ورهبة إليك، لا ملجأ ولا منجا منك إلا إليك، آمنت بكتابك الذي أنزلت، وبنبيك الذي أرسلت.",1,"صحيح البخاري وصحيح مسلم"]
-]}
+ morning: [
+  {title:"آية الكرسي",text:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",count:1,source:"سورة البقرة: 255"},
+  {title:"سورة الإخلاص",text:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",count:3,source:"سورة الإخلاص"},
+  {title:"سورة الفلق",text:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",count:3,source:"سورة الفلق"},
+  {title:"سورة الناس",text:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",count:3,source:"سورة الناس"},
+  {title:"أصبحنا وأصبح الملك لله",text:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ. رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ. رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",count:1,source:"صحيح مسلم: 2723"},
+  {title:"اللهم بك أصبحنا",text:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",count:1,source:"سنن أبي داود والترمذي؛ يُراجع لفظ الرواية في الطبعة المعتمدة"},
+  {title:"سيد الاستغفار",text:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",count:1,source:"صحيح البخاري: 6306"},
+  {title:"رضيت بالله ربًا",text:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ رَسُولًا",count:3,source:"سنن أبي داود والترمذي؛ ورد في أذكار الصباح والمساء"},
+  {title:"بسم الله الذي لا يضر",text:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",count:3,source:"سنن أبي داود والترمذي"},
+  {title:"دعاء العفو والعافية",text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ. اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي. اللَّهُمَّ اسْتُرْ عَوْرَتِي وَآمِنْ رَوْعَاتِي. اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي، وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",count:1,source:"سنن أبي داود: 5074؛ صححه الألباني"},
+  {title:"سبحان الله وبحمده",text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",count:100,source:"صحيح البخاري وصحيح مسلم"}
+ ],
+ evening: [
+  {title:"آية الكرسي",text:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",count:1,source:"سورة البقرة: 255"},
+  {title:"سورة الإخلاص",text:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",count:3,source:"سورة الإخلاص"},
+  {title:"سورة الفلق",text:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",count:3,source:"سورة الفلق"},
+  {title:"سورة الناس",text:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",count:3,source:"سورة الناس"},
+  {title:"أمسينا وأمسى الملك لله",text:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا. رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ. رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",count:1,source:"صحيح مسلم: 2723"},
+  {title:"اللهم بك أمسينا",text:"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",count:1,source:"سنن أبي داود والترمذي؛ يُراجع لفظ الرواية في الطبعة المعتمدة"},
+  {title:"سيد الاستغفار",text:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",count:1,source:"صحيح البخاري: 6306"},
+  {title:"رضيت بالله ربًا",text:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ رَسُولًا",count:3,source:"سنن أبي داود والترمذي؛ ورد في أذكار الصباح والمساء"},
+  {title:"بسم الله الذي لا يضر",text:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",count:3,source:"سنن أبي داود والترمذي"},
+  {title:"دعاء العفو والعافية",text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ. اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي. اللَّهُمَّ اسْتُرْ عَوْرَتِي وَآمِنْ رَوْعَاتِي. اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي، وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",count:1,source:"سنن أبي داود: 5074؛ صححه الألباني"},
+  {title:"سبحان الله وبحمده",text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",count:100,source:"صحيح البخاري وصحيح مسلم"}
+ ],
+ prayer: [
+  {title:"الاستغفار بعد الصلاة",text:"أَسْتَغْفِرُ اللَّهَ",count:3,source:"صحيح مسلم"},
+  {title:"اللهم أنت السلام",text:"اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",count:1,source:"صحيح مسلم"},
+  {title:"التسبيح",text:"سُبْحَانَ اللَّهِ",count:33,source:"صحيح مسلم: 597"},
+  {title:"التحميد",text:"الْحَمْدُ لِلَّهِ",count:33,source:"صحيح مسلم: 597"},
+  {title:"التكبير",text:"اللَّهُ أَكْبَرُ",count:33,source:"صحيح مسلم: 597"},
+  {title:"تمام المائة",text:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",count:1,source:"صحيح مسلم: 597"}
+ ],
+ sleep: [
+  {title:"آية الكرسي",text:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",count:1,source:"آية الكرسي؛ حديث قراءتها عند النوم في صحيح البخاري: 2311"},
+  {title:"آخر آيتين من سورة البقرة",text:"آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",count:1,source:"سورة البقرة: 285-286؛ صحيح البخاري: 5009"},
+  {title:"باسمك اللهم أموت وأحيا",text:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",count:1,source:"صحيح البخاري"},
+  {title:"اللهم قني عذابك",text:"اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",count:3,source:"سنن أبي داود والترمذي"},
+  {title:"التسبيح قبل النوم",text:"سُبْحَانَ اللَّهِ",count:33,source:"حديث علي وفاطمة؛ صحيح البخاري وصحيح مسلم"},
+  {title:"التحميد قبل النوم",text:"الْحَمْدُ لِلَّهِ",count:33,source:"حديث علي وفاطمة؛ صحيح البخاري وصحيح مسلم"},
+  {title:"التكبير قبل النوم",text:"اللَّهُ أَكْبَرُ",count:34,source:"حديث علي وفاطمة؛ صحيح البخاري وصحيح مسلم"}
+ ]
 };
-let page="morning", counts={};
-function render(){
- document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- const root=document.getElementById("content");
- if(data[page]){
-  const d=data[page]; root.innerHTML=`<h2>${d.title}</h2><p class="muted">${d.intro}</p>`+
-  d.items.map((it,i)=>`<div class="item"><div class="dhikr">${it[0]}</div><div class="ref">التكرار المقترح: ${it[1]} · ${it[2]}</div><div class="count" id="c-${i}">${counts[page+"-"+i]||0} / ${it[1]}</div><button class="secondary" onclick="tick(${i},${it[1]})">تسجيل تكرار</button></div>`).join("");
- } else if(page==="tasbih"){
-  root.innerHTML=`<h2>السبحة الإلكترونية</h2><p class="muted">اختر الذكر، ثم اضغط على الزر للعد. يُحفظ العدد على هذا الجهاز.</p>
-  <select id="zikr" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option><option>اللهم صل وسلم على نبينا محمد</option></select>
-  <div class="bigcount" id="total">${counts.tasbih||0}</div><div class="actions"><button class="primary" onclick="tasbih()">اضغط للتسبيح</button><button class="secondary" onclick="resetTasbih()">تصفير العداد</button></div>`;
- } else if(page==="duas"){
-  root.innerHTML=`<h2>أدعية مختارة</h2>
-  <div class="item"><div class="dhikr">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div><div class="ref">سورة البقرة، الآية 201</div></div>
-  <div class="item"><div class="dhikr">رَبِّ زِدْنِي عِلْمًا</div><div class="ref">سورة طه، الآية 114</div></div>
-  <div class="item"><div class="dhikr">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</div><div class="ref">سورة الأنبياء، الآية 87</div></div>
-  <div class="item"><div class="dhikr">رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ</div><div class="ref">سورة آل عمران، الآية 8</div></div>`;
- } else if(page==="quran"){
-  root.innerHTML=`<h2>من القرآن الكريم</h2><p class="muted">نصوص قرآنية مختارة للقراءة. هذا القسم ليس مصحفًا كاملًا.</p>
-  <div class="item"><div class="dhikr">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ</div><div class="ref">سورة الفاتحة</div></div>
-  <div class="item"><div class="dhikr">قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ</div><div class="ref">سورة الإخلاص</div></div>
-  <div class="item"><div class="dhikr">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ...</div><div class="ref">آية الكرسي، سورة البقرة 255؛ يُعرض هنا مطلعها فقط</div></div>`;
- } else {
-  root.innerHTML=`<h2>عن إسلام فارس</h2><p class="dhikr">إسلام فارس</p><p class="muted">تطبيق عربي يجمع أذكارًا وأدعية مختارة وسبحة إلكترونية ونصوصًا قرآنية. صُمم ليكون بسيطًا وخفيفًا وقابلًا للعمل دون اتصال بعد تثبيته من موقع آمن.</p><p class="muted">تنبيه: الأذكار والأعداد قد تختلف باختلاف الروايات وطرق الجمع؛ راجع النصوص والتخريج مع مختص قبل نشر التطبيق على نطاق واسع. لا يحتوي الإصدار الأول على تنبيهات أذان أو مواقيت صلاة.</p>`;
- }
+
+const duas = [
+ ["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","البقرة: 201"],
+ ["رَبِّ زِدْنِي عِلْمًا","طه: 114"],
+ ["رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ","آل عمران: 8"],
+ ["رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي","طه: 25-26"],
+ ["رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ","الأعراف: 23"],
+ ["لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ","الأنبياء: 87"],
+ ["رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ","إبراهيم: 41"]
+];
+
+const quran = [
+ ["سورة الشرح","فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا","الشرح: 5-6"],
+ ["سورة الرعد","أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","الرعد: 28"],
+ ["سورة الحديد","وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ ۚ وَاللَّهُ بِمَا تَعْمَلُونَ بَصِيرٌ","الحديد: 4"],
+ ["سورة الطلاق","وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا ۝ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ","الطلاق: 2-3"],
+ ["سورة الزمر","قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَى أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ","الزمر: 53"]
+];
+
+let page = "morning";
+let counts = {};
+let tasbihCount = 0;
+const COUNT_KEY = "if_counts_v3";
+const TASBIH_KEY = "if_tasbih_v3";
+
+try {
+ const saved = JSON.parse(localStorage.getItem(COUNT_KEY) || "{}");
+ if(saved && typeof saved === "object" && !Array.isArray(saved)) counts = saved;
+ const savedTasbih = Number(localStorage.getItem(TASBIH_KEY) || 0);
+ if(Number.isFinite(savedTasbih) && savedTasbih >= 0) tasbihCount = Math.floor(savedTasbih);
+} catch(e) {
+ counts = {};
+ tasbihCount = 0;
 }
-function tick(i,max){const k=page+"-"+i;counts[k]=Math.min(max,(counts[k]||0)+1);localStorage.setItem("if_counts",JSON.stringify(counts));document.getElementById("c-"+i).textContent=counts[k]+" / "+max;}
-function tasbih(){counts.tasbih=(counts.tasbih||0)+1;localStorage.setItem("if_counts",JSON.stringify(counts));document.getElementById("total").textContent=counts.tasbih;}
-function resetTasbih(){counts.tasbih=0;localStorage.setItem("if_counts",JSON.stringify(counts));document.getElementById("total").textContent=0;}
-try{counts=JSON.parse(localStorage.getItem("if_counts")||"{}")}catch(e){counts={}}
-document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>{page=b.dataset.page;render()}));
+
+function safeCount(key) {
+ const value = Number(counts[key] || 0);
+ return Number.isFinite(value) && value > 0 ? Math.floor(value) : 0;
+}
+function saveCounts() {
+ try { localStorage.setItem(COUNT_KEY, JSON.stringify(counts)); } catch(e) {}
+}
+function saveTasbih() {
+ try { localStorage.setItem(TASBIH_KEY, String(tasbihCount)); } catch(e) {}
+}
+function escapeHtml(value) {
+ return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function renderDhikr(items) {
+ let total = 0, done = 0;
+ items.forEach((item,i) => {
+  const current = Math.min(safeCount(page+"_"+i), item.count);
+  total += item.count;
+  done += current;
+ });
+ const percent = total ? Math.round(done/total*100) : 0;
+ const title = {morning:"أذكار الصباح",evening:"أذكار المساء",prayer:"أذكار بعد الصلاة",sleep:"أذكار النوم"}[page];
+ let html = `<div class="section-head"><h2>${title}</h2><button class="action light" onclick="resetSection()">إعادة عدادات القسم</button></div>
+ <p class="intro">اقرأ الذكر بتأنٍّ، واضغط زر «سبّح» بعد كل مرة. العداد مستقل لكل ذكر.</p>
+ <div class="card"><div class="section-head"><strong>إنجاز الأذكار</strong><strong>${percent}%</strong></div>
+ <div class="progress-wrap"><div class="progress" style="width:${percent}%"></div></div>
+ <div class="progress-label">${done} من ${total} قراءة أو تسبيحة</div></div>`;
+ items.forEach((item,i) => {
+  const key = page+"_"+i;
+  const current = Math.min(safeCount(key),item.count);
+  const finished = current >= item.count;
+  html += `<article class="card"><div class="dhikr-title">${i+1}. ${escapeHtml(item.title)}</div>
+  <div class="dhikr-text">${escapeHtml(item.text)}</div>
+  <div class="meta">العدد: ${item.count} — المصدر: ${escapeHtml(item.source)}</div>
+  <div class="actions"><span class="count">${current} / ${item.count}</span>
+  <button class="action" onclick="tick(${i})" ${finished?"disabled":""}>${finished?"اكتمل الذكر":"سبّح"}</button>
+  <button class="action light" onclick="resetOne(${i})">إعادة</button></div></article>`;
+ });
+ document.getElementById("content").innerHTML = html;
+}
+function tick(index) {
+ const item = data[page] && data[page][index];
+ if(!item) return;
+ const key = page+"_"+index;
+ counts[key] = Math.min(safeCount(key)+1,item.count);
+ saveCounts();
+ render();
+}
+function resetOne(index) {
+ delete counts[page+"_"+index];
+ saveCounts();
+ render();
+}
+function resetSection() {
+ if(!confirm("هل تريد إعادة عدادات هذا القسم؟")) return;
+ data[page].forEach((item,i) => delete counts[page+"_"+i]);
+ saveCounts();
+ render();
+}
+function renderTasbih() {
+ document.getElementById("content").innerHTML = `<h2>السبحة الإلكترونية</h2>
+ <p class="intro">سبّح الله واحفظ عدد تسبيحاتك على هذا الجهاز.</p>
+ <div class="card tasbih"><div>عدد التسبيحات</div><div class="tasbih-number" id="tasbihNumber">${tasbihCount}</div>
+ <button class="tasbih-button" onclick="tasbih()" aria-label="زيادة عداد السبحة">سبّح</button>
+ <div class="actions" style="justify-content:center;margin-top:22px"><button class="action light" onclick="resetTasbih()">تصفير العداد</button></div></div>
+ <div class="card"><div class="dhikr-title">ذكر مقترح</div><div class="dhikr-text">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ</div></div>`;
+}
+function tasbih() {
+ tasbihCount++;
+ saveTasbih();
+ const el = document.getElementById("tasbihNumber");
+ if(el) el.textContent = tasbihCount;
+}
+function resetTasbih() {
+ if(!confirm("هل تريد تصفير عداد السبحة؟")) return;
+ tasbihCount = 0;
+ saveTasbih();
+ renderTasbih();
+}
+function renderDuas() {
+ let html = "<h2>أدعية مختارة من القرآن الكريم</h2><p class='intro'>أدعية قرآنية جامعة، يمكنك الدعاء بها في أي وقت.</p>";
+ duas.forEach((item,i) => {
+  html += `<div class="card"><div class="dhikr-title">${i+1}. دعاء قرآني</div><div class="dhikr-text">${escapeHtml(item[0])}</div><div class="meta">${escapeHtml(item[1])}</div></div>`;
+ });
+ document.getElementById("content").innerHTML = html;
+}
+function renderQuran() {
+ let html = "<h2>آيات مختارة من القرآن الكريم</h2><p class='intro'>آيات للتدبر والتذكير.</p>";
+ quran.forEach(item => {
+  html += `<div class="card"><div class="dhikr-title" style="text-align:center">${escapeHtml(item[0])}</div><div class="quran-text">${escapeHtml(item[1])}</div><div class="meta" style="text-align:center">${escapeHtml(item[2])}</div></div>`;
+ });
+ document.getElementById("content").innerHTML = html;
+}
+function renderAbout() {
+ document.getElementById("content").innerHTML = `<h2>عن تطبيق إسلام فارس</h2><div class="card">
+ <div class="dhikr-text">تطبيق إسلام فارس وسيلة مبسطة تساعد المسلم على المحافظة على الأذكار والأدعية وقراءة الآيات القرآنية.</div>
+ <p>يضم التطبيق أذكار الصباح والمساء، وأذكار ما بعد الصلاة والنوم، والسبحة الإلكترونية، وأدعية من القرآن الكريم.</p>
+ <p>نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم، وأن ينفع به كل من استخدمه.</p>
+ <div class="notice">تنبيه: أُدرجت المراجع المختصرة بجانب الأذكار، ويُستحسن الرجوع إلى كتب الحديث المعتمدة وأهل العلم عند التوسع أو النشر العلمي.</div>
+ </div>`;
+}
+function render() {
+ document.querySelectorAll("#navigation [data-page]").forEach(button => {
+  button.classList.toggle("active",button.dataset.page===page);
+ });
+ if(data[page]) renderDhikr(data[page]);
+ else if(page==="tasbih") renderTasbih();
+ else if(page==="duas") renderDuas();
+ else if(page==="quran") renderQuran();
+ else if(page==="about") renderAbout();
+}
+document.getElementById("navigation").addEventListener("click",event => {
+ const button = event.target.closest("[data-page]");
+ if(!button) return;
+ page = button.dataset.page;
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
+});
 render();
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+ navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
 </script>
-</body></html>
+</body>
+</html>
