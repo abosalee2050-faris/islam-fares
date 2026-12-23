@@ -40,16 +40,20 @@ input,select{font:inherit;border:1px solid var(--line);border-radius:9px;padding
 input[type=time]{direction:ltr}
 .field{display:flex;flex-direction:column;gap:4px;min-width:130px;flex:1}
 .field label{font-size:13px;color:var(--muted)}
-.quran-shell{background:#f4ead2;border:5px double #b79b60;border-radius:18px;padding:12px;box-shadow:inset 0 0 0 3px #fff8e8,0 3px 12px #183d2815}
-.mushaf-page{background:#fffdf5;border:1px solid #d8c69a;border-radius:9px;padding:18px 15px;min-height:320px;box-shadow:0 2px 8px #765d2b18}
-.mushaf-title{text-align:center;color:#8b6b2e;font-weight:bold;border-bottom:1px solid #d9c99f;padding:5px 0 12px;margin-bottom:12px}
-.quran-ayah{display:inline;font-family:"Amiri Quran", "Amiri", "Traditional Arabic", "Noto Naskh Arabic",serif;font-size:25px;line-height:2.25;text-align:justify;color:#193e30;padding:2px;cursor:pointer}
+.quran-shell{background:#f7f0dc;border:0;border-radius:0;padding:0;box-shadow:none;width:100%;overflow:hidden}
+.mushaf-image-wrap{background:#fffdf5;border:0;border-radius:0;overflow:hidden;line-height:0;text-align:center;width:100%;margin:0 auto}
+.mushaf-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0 auto;background:#fffdf5}
+.mushaf-appbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#e9e5bf;color:#17170f;padding:10px 13px;font-size:17px;border-bottom:1px solid #c8bd87}.mushaf-appbar .book{font-size:25px}.mushaf-bottom-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#e9e5bf;margin-top:8px}.mushaf-bottom-tools button{border:0;border-radius:0;background:#e9e5bf;color:#222;padding:9px 3px;font-size:13px;min-height:64px}.mushaf-bottom-tools button span{display:block;font-size:20px;margin-bottom:2px}.page-ayah-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.page-ayah-tools select{flex:1;min-width:180px}
+.mushaf-page{background:#fffdf5;border:1px solid #d8c69a;border-radius:5px;padding:9px 10px 11px;min-height:0;box-shadow:0 2px 8px #765d2b18;text-align:justify;text-align-last:justify}
+.mushaf-title{text-align:center;text-align-last:center;color:#8b6b2e;font-weight:bold;border-bottom:1px solid #d9c99f;padding:3px 0 6px;margin-bottom:5px}
+.quran-ayah{display:inline;font-family:"Amiri Quran", "Amiri", "Traditional Arabic", "Noto Naskh Arabic",serif;font-size:24px;line-height:1.9;text-align:justify;color:#193e30;padding:0 1px;cursor:pointer}
 .quran-ayah.selected{background:#f7edcf;border-radius:5px}
 .ayah-num{display:inline-flex;align-items:center;justify-content:center;border:1px solid #b99a55;color:#896a2d;border-radius:50%;width:27px;height:27px;font-family:Tahoma,Arial,sans-serif;font-size:11px;margin:0 4px}
 .quran-tools{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.quran-tools select,.quran-tools input{flex:1;min-width:110px}
 .quran-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
 .tafsir-box{background:#f3f6f1;border-right:3px solid var(--gold);padding:10px;border-radius:8px;margin:8px 0;font-size:14px}
-.basmala{text-align:center;color:#886b32;font-family:serif;font-size:23px;margin:12px 0}
+.basmala{display:block;text-align:center;color:#886b32;font-family:"Amiri Quran","Amiri",serif;font-size:24px;font-weight:600;line-height:1.7;margin:3px auto 5px;padding:2px 6px 4px;max-width:520px;border-top:1px solid #d8c69a;border-bottom:1px solid #d8c69a;text-shadow:0 1px 0 #fff8e8}.surah-heading{text-align:center;color:#8b6b2e;font-weight:bold;font-size:16px;padding:2px 0 0;margin:2px 0 0}
 .ayah-num{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);color:#8c6a27;border-radius:50%;width:29px;height:29px;font-size:12px;margin:0 5px}
 .surah-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .surah-btn{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px;text-align:right;color:var(--green)}
@@ -59,7 +63,7 @@ input[type=time]{direction:ltr}
 .notice{background:#fbf7e9;border-right:3px solid var(--gold);padding:10px 12px;border-radius:8px;color:#62532f;font-size:12px;line-height:1.8}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 .hidden{display:none!important}
-@media(max-width:620px){main{padding:10px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.dhikr-text{font-size:17px}.nav button{font-size:14px}.quran-ayah{font-size:22px}.mushaf-page{padding:13px 10px}}
+@media(max-width:620px){main{padding:10px}.mushaf-image{max-height:none}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.dhikr-text{font-size:17px}.nav button{font-size:14px}.quran-shell{padding:5px}.mushaf-page{padding:7px 7px 9px}.quran-ayah{font-size:22px;line-height:1.85}.basmala{font-size:22px;line-height:1.6;margin:2px auto 4px}}
 </style>
 </head>
 <body>
@@ -163,25 +167,122 @@ async function renderQuran(){
 }
 function changeQuranMode(mode){quranMode=mode;let c=$("#modeControls");if(mode==="page")c.innerHTML='<input id="pageNumber" type="number" min="1" max="604" value="'+currentPage+'"><button class="action" onclick="goToPage()">اذهب للصفحة</button>';else if(mode==="surah")c.innerHTML='<select id="surahChoice">'+(window.surahIndex||[]).map(x=>`<option value="${x.number}">${x.number} — ${esc(x.name)}</option>`).join('')+'</select><button class="action" onclick="goToSurah()">افتح السورة</button>';else c.innerHTML='<select id="juzChoice">'+Array.from({length:30},(_,i)=>`<option value="${i+1}">الجزء ${i+1}</option>`).join('')+'</select><button class="action" onclick="goToJuz()">افتح الجزء</button>';}
 function goToPage(){let n=Math.max(1,Math.min(604,Number($("#pageNumber").value)||1));loadPage(n)}
-function goToSurah(){loadSurah(Number($("#surahChoice").value),1)}
-async function goToJuz(){let n=Math.max(1,Math.min(30,Number($("#juzChoice").value)||1));await loadJuz(n)}
-async function loadJuz(n){currentJuz=Math.max(1,Math.min(30,n));$("#surahReader").innerHTML='<div class="card">جارٍ تحميل الجزء...</div>';try{let d=await apiJson(`https://api.alquran.cloud/v1/juz/${currentJuz}/quran-uthmani`);currentSurah=null;currentAyahs=d.ayahs;currentAyahIndex=0;renderAyahCollection(d.ayahs,`الجزء ${currentJuz}`,`الجزء ${currentJuz} من القرآن الكريم`);saveBookmarkData({juz:currentJuz,ayah:d.ayahs[0]?.number||1});}catch(e){showQuranError()}}
-async function loadPage(n){currentPage=Math.max(1,Math.min(604,n));$("#surahReader").innerHTML='<div class="card">جارٍ تحميل صفحة المصحف...</div>';try{let d=await apiJson(`https://api.alquran.cloud/v1/page/${currentPage}/quran-uthmani`);currentSurah=null;currentAyahs=d.ayahs;currentAyahIndex=0;renderAyahCollection(d.ayahs,`صفحة ${currentPage}`,`صفحة ${currentPage} من 604`);saveBookmarkData({page:currentPage,ayah:d.ayahs[0]?.number||1});let pn=$("#pageNumber");if(pn)pn.value=currentPage;}catch(e){showQuranError()}}
-async function loadSurah(num,startAyah=1){currentSurah=num;$("#surahReader").innerHTML='<div class="card">جارٍ تحميل السورة بالرسم العثماني...</div>';try{let d=await apiJson(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);currentAyahs=d.ayahs;currentAyahIndex=Math.max(0,startAyah-1);renderAyahCollection(d.ayahs,d.name,`${d.numberOfAyahs} آية • ${d.revelationType==="Meccan"?"مكية":"مدنية"}`);saveBookmarkData({surah:num,ayah:startAyah,page:d.ayahs[startAyah-1]?.page||1});}catch(e){showQuranError()}}
-function renderAyahCollection(ayahs,title,subtitle){let groups=[];ayahs.forEach((a)=>{let sn=a.surah?.number||0, last=groups[groups.length-1];if(!last||last.number!==sn)groups.push({number:sn,name:a.surah?.name||title,ayahs:[a]});else last.ayahs.push(a)});let h=`<div class="quran-shell"><div class="mushaf-page"><div class="mushaf-title">۞ ${esc(title)} ۞<div class="small">${esc(subtitle)}</div></div>`;groups.forEach(g=>{if(g.number&&g.ayahs[0].numberInSurah===1){h+=`<div class="mushaf-title">سُورَةُ ${esc(g.name)}</div>`;if(g.number!==1&&g.number!==9)h+='<div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>'}g.ayahs.forEach(a=>{let idx=ayahs.indexOf(a);h+=`<span id="ayah-${idx}" class="quran-ayah" onclick="selectAyah(${idx})">${esc(a.text)} <span class="ayah-num">۞${a.numberInSurah}۞</span></span> `})});h+=`</div></div><div class="quran-nav"><button class="action light" onclick="quranPrevious()">السابق</button><span class="small">${esc(title)}</span><button class="action light" onclick="quranNext()">التالي</button></div>
- <div class="player"><div class="section-head"><b id="playingLabel">مشغل التلاوة</b><span class="small" id="reciterLabel">${esc(reciters.find(x=>x[0]===$("#reciterSelect")?.value)?.[1]||"")}</span></div><audio id="quranAudio" controls preload="none"></audio><div class="actions"><button class="action" onclick="playFromCurrent()">استمع من الآية المحددة</button><button class="action light" onclick="toggleRepeat()" id="repeatButton">تكرار الآية: متوقف</button><button class="action light" onclick="saveBookmark()">حفظ علامة</button></div><div class="small">اضغط على الآية لتحديدها، ثم ابدأ الاستماع. ينتقل المشغل تلقائيًا للآية التالية.</div></div><div id="tafsirArea"></div>`;$("#surahReader").innerHTML=h;}
-function selectAyah(i){currentAyahIndex=i;let ay=currentAyahs[i];if(ay)showTafsir(ay.number);document.querySelectorAll('.quran-ayah').forEach(x=>x.classList.remove('selected'));$("#ayah-"+i)?.classList.add('selected');}
+function goToSurah(){quranMode="surah";loadSurah(Number($("#surahChoice").value),1)}
+async function goToJuz(){let n=Math.max(1,Math.min(30,Number($("#juzChoice").value)||1));quranMode="juz";await loadJuz(n)}
+async function loadJuz(n,startGlobalAyah=null){
+ currentJuz=Math.max(1,Math.min(30,n));
+ $("#surahReader").innerHTML='<div class="card">جارٍ تحديد صفحة الجزء...</div>';
+ try{
+  const d=await apiJson(`https://api.alquran.cloud/v1/juz/${currentJuz}/quran-uthmani`);
+  const target=startGlobalAyah?d.ayahs.find(a=>a.number===startGlobalAyah):d.ayahs[0];
+  const page=target?.page||d.ayahs[0]?.page||1;
+  currentSurah=null;quranMode="page";
+  const modeSelect=$("#quranMode");if(modeSelect)modeSelect.value="page";
+  changeQuranMode("page");
+  await loadPage(page,target?.number||null);
+ }catch(e){showQuranError()}
+}
+async function loadPage(n,startGlobalAyah=null){currentPage=Math.max(1,Math.min(604,n));$("#surahReader").innerHTML='<div class="card">جارٍ تحميل صفحة المصحف...</div>';try{let d=await apiJson(`https://api.alquran.cloud/v1/page/${currentPage}/quran-uthmani`);currentSurah=null;currentAyahs=d.ayahs;currentAyahIndex=startGlobalAyah?currentAyahs.findIndex(a=>a.number===startGlobalAyah):0;if(currentAyahIndex<0)currentAyahIndex=0;renderAyahCollection(d.ayahs,`صفحة ${currentPage}`,`صفحة ${currentPage} من 604`);saveBookmarkData({mode:"page",page:currentPage,globalAyah:currentAyahs[currentAyahIndex]?.number||d.ayahs[0]?.number||1});let pn=$("#pageNumber");if(pn)pn.value=currentPage;}catch(e){showQuranError()}}
+async function loadSurah(num,startAyah=1){
+ const surahNumber=Math.max(1,Math.min(114,Number(num)||1));
+ $("#surahReader").innerHTML='<div class="card">جارٍ تحديد صفحة السورة في المصحف...</div>';
+ try{
+  const d=await apiJson(`https://api.alquran.cloud/v1/surah/${surahNumber}/quran-uthmani`);
+  const target=d.ayahs[Math.max(0,Math.min(d.ayahs.length-1,Number(startAyah)-1))];
+  const page=target?.page||d.ayahs[0]?.page||1;
+  currentSurah=null;quranMode="page";
+  const modeSelect=$("#quranMode");if(modeSelect)modeSelect.value="page";
+  changeQuranMode("page");
+  await loadPage(page,target?.number||null);
+ }catch(e){showQuranError()}
+}
+function normalizeBasmalaToken(value){
+ return String(value||"").normalize("NFKC")
+  .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"")
+  .replace(/[^\u0621-\u064A]/g,"");
+}
+function removeBasmalaFromFirstAyah(value){
+ const text=String(value||"");
+ const words=text.match(/\S+/gu)||[];
+ const expected=["بسم","الله","الرحمن","الرحيم"];
+ if(words.length<4||!expected.every((word,i)=>normalizeBasmalaToken(words[i])===word)) return text;
+ const lastWord=text.indexOf(words[3]);
+ const after=text.slice(lastWord+words[3].length);
+ return after.replace(/^[\s۞ۚۖۗۙۘ۩،؛,:.]+/u,"").trim();
+}
+function renderAyahCollection(ayahs,title,subtitle){
+ if(!currentSurah && quranMode==='page'){
+  renderMushafImagePage(title,subtitle);
+  return;
+ }
+ renderAyahTextCollection(ayahs,title,subtitle);
+}
+function renderMushafImagePage(title,subtitle){
+ const options=currentAyahs.map((a,i)=>`<option value="${i}">${esc(a.surah?.name||'السورة')} — الآية ${a.numberInSurah}</option>`).join('');
+ const pageUrl=`https://cdn.quran.ws/svg/pages/v1.1.1/hafs-kfqc/${String(currentPage).padStart(3,"0")}.svg`;
+ const selectedAyah=currentAyahs[Math.max(0,Math.min(currentAyahs.length-1,currentAyahIndex))];
+ const pageHeader=`${esc(selectedAyah?.surah?.name||"المصحف الشريف")} : آية ${selectedAyah?.numberInSurah||1}`;
+ const playerMarkup=`<div class="player"><div class="section-head"><b id="playingLabel">مشغل التلاوة</b><span class="small" id="reciterLabel">${esc(reciters.find(x=>x[0]===$("#reciterSelect")?.value)?.[1]||"")}</span></div><audio id="quranAudio" controls preload="none"></audio><div class="actions"><button class="action" onclick="playFromCurrent()">استمع من الآية المحددة</button><button class="action light" onclick="toggleRepeat()" id="repeatButton">تكرار الآية: متوقف</button><button class="action light" onclick="saveBookmark()">حفظ علامة</button></div><div class="small">اختر آية من القائمة للاستماع إليها أو لعرض تفسيرها.</div></div><div id="tafsirArea"></div>`;
+ $("#surahReader").innerHTML=`<div class="mushaf-appbar"><span class="book">▣</span><b>${pageHeader}</b><span class="small">${currentPage} / 604</span></div><div class="quran-shell"><div class="mushaf-image-wrap" id="mushafImageWrap"><img class="mushaf-image" src="${pageUrl}" alt="صفحة المصحف رقم ${currentPage}" loading="eager" onerror="mushafImageFailed(this)"></div></div><div class="page-ayah-tools"><label for="pageAyahChoice" class="small">اختيار الآية:</label><select id="pageAyahChoice" onchange="selectAyah(Number(this.value))">${options}</select><button class="action light" onclick="showCurrentTafsir()">التفسير</button></div><div class="quran-nav"><button class="action light" onclick="quranPrevious()">السابق</button><span class="small">${esc(title)} من 604</span><button class="action light" onclick="quranNext()">التالي</button></div>${playerMarkup}<div class="mushaf-bottom-tools"><button onclick="shareCurrentAyah()"><span>◈</span>مشاركة</button><button onclick="copyCurrentAyah()"><span>▢</span>نسخ</button><button onclick="showCurrentTafsir()"><span>▤</span>التفسير</button><button onclick="saveBookmark()"><span>▮</span>علامة</button></div>`;
+ const savedIndex=Math.max(0,Math.min(currentAyahs.length-1,currentAyahIndex));
+ const choice=$("#pageAyahChoice"); if(choice)choice.value=String(savedIndex);
+ showCurrentTafsir();
+}
+function mushafImageFailed(img){
+ const wrap=img?.parentElement;
+ if(!wrap)return;
+ wrap.innerHTML=`<div class="notice" style="margin:12px;text-align:center"><b>تعذر تحميل صورة صفحة المصحف.</b><p>لم نعرض النص البديل حتى لا تظهر الآيات بتنسيق مختلف أو بفراغات غير مرغوبة.</p><button class="action" onclick="loadPage(${currentPage},currentAyahs[currentAyahIndex]?.number||null)">إعادة المحاولة</button></div>`;
+}
+function showCurrentTafsir(){const a=currentAyahs[currentAyahIndex];if(a)showTafsir(a.number)}
+function renderAyahTextCollection(ayahs,title,subtitle){
+ let groups=[];
+ ayahs.forEach(a=>{
+  let sn=a.surah?.number||0,last=groups[groups.length-1];
+  if(!last||last.number!==sn)groups.push({number:sn,name:a.surah?.name||title,ayahs:[a]});
+  else last.ayahs.push(a);
+ });
+ let h=`<div class="quran-shell"><div class="mushaf-page"><div class="mushaf-title">۞ ${esc(title)} ۞<div class="small">${esc(subtitle)}</div></div>`;
+ groups.forEach(g=>{
+  const startsSurah=!!g.number&&g.ayahs[0].numberInSurah===1;
+  if(startsSurah){
+   h+=`<div class="surah-heading">${esc(g.name)}</div>`;
+   // Basmalah is displayed as a heading, not as a numbered verse,
+   // except Al-Fatiha where it is verse 1, and At-Tawbah where it is absent.
+   if(g.number!==1&&g.number!==9){
+    h+='<div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>';
+   }
+  }
+  g.ayahs.forEach(a=>{
+   let idx=ayahs.indexOf(a);
+   let text=a.text||'';
+   // Some editions include the basmalah prefix in the first verse text.
+   // Remove it only from verse 1 of surahs other than Al-Fatiha and At-Tawbah;
+   // never touch An-Naml 27:30, where it is part of the verse itself.
+   if(a.numberInSurah===1&&g.number!==1&&g.number!==9){
+    text=removeBasmalaFromFirstAyah(text);
+   }
+   h+=`<span id="ayah-${idx}" class="quran-ayah" onclick="selectAyah(${idx})">${esc(text)} <span class="ayah-num">۞${a.numberInSurah}۞</span></span> `;
+  });
+ });
+ h+=`</div></div><div class="quran-nav"><button class="action light" onclick="quranPrevious()">السابق</button><span class="small">${esc(title)}</span><button class="action light" onclick="quranNext()">التالي</button></div>
+ <div class="player"><div class="section-head"><b id="playingLabel">مشغل التلاوة</b><span class="small" id="reciterLabel">${esc(reciters.find(x=>x[0]===$("#reciterSelect")?.value)?.[1]||"")}</span></div><audio id="quranAudio" controls preload="none"></audio><div class="actions"><button class="action" onclick="playFromCurrent()">استمع من الآية المحددة</button><button class="action light" onclick="toggleRepeat()" id="repeatButton">تكرار الآية: متوقف</button><button class="action light" onclick="saveBookmark()">حفظ علامة</button></div><div class="small">اضغط على الآية لتحديدها، ثم ابدأ الاستماع. ينتقل المشغل تلقائيًا للآية التالية.</div></div><div id="tafsirArea"></div>`;
+ $("#surahReader").innerHTML=h;
+}
+function selectAyah(i){if(i<0||i>=currentAyahs.length)return;currentAyahIndex=i;let ay=currentAyahs[i];if(ay){showTafsir(ay.number);saveBookmarkData({mode:currentSurah?"surah":quranMode,surah:currentSurah||ay.surah?.number||null,ayah:ay.numberInSurah||1,page:ay.page||currentPage,juz:ay.juz||currentJuz,globalAyah:ay.number});}let bar=document.querySelector(".mushaf-appbar b");if(bar&&ay)bar.textContent=`${ay.surah?.name||"المصحف الشريف"} : آية ${ay.numberInSurah}`;document.querySelectorAll('.quran-ayah').forEach(x=>x.classList.remove('selected'));$("#ayah-"+i)?.classList.add('selected');let choice=$("#pageAyahChoice");if(choice)choice.value=String(i);}
+
+function copyCurrentAyah(){const a=currentAyahs[currentAyahIndex];if(!a)return;const t=`${a.text} ۝ ${a.numberInSurah} — ${a.surah?.name||""}`;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>alert("تم نسخ الآية.")).catch(()=>alert("تعذر النسخ من هذا المتصفح."));else alert("ميزة النسخ غير متاحة في هذا المتصفح.")}
+async function shareCurrentAyah(){const a=currentAyahs[currentAyahIndex];if(!a)return;const t=`${a.text} ۝ ${a.numberInSurah} — ${a.surah?.name||""}`;if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else copyCurrentAyah()}
 function quranPrevious(){if(currentSurah){if(currentSurah>1)loadSurah(currentSurah-1,1)}else if(quranMode==='juz'){if(currentJuz>1)loadJuz(currentJuz-1)}else if(currentPage>1)loadPage(currentPage-1)}
 function quranNext(){if(currentSurah){if(currentSurah<114)loadSurah(currentSurah+1,1)}else if(quranMode==='juz'){if(currentJuz<30)loadJuz(currentJuz+1)}else if(currentPage<604)loadPage(currentPage+1)}
 function setReciter(v){localStorage.setItem(RECITER_KEY,v);let l=$("#reciterLabel");if(l)l.textContent=reciters.find(x=>x[0]===v)?.[1]||"";}
 function audioUrl(ayah){let rec=localStorage.getItem(RECITER_KEY)||"ar.alafasy";return `https://cdn.islamic.network/quran/audio/128/${rec}/${ayah.number}.mp3`}
-function playFromCurrent(){if(!currentAyahs.length)return;let a=$("#quranAudio");if(!a)return;let ay=currentAyahs[currentAyahIndex];selectAyah(currentAyahIndex);a.src=audioUrl(ay);a.play().catch(()=>alert("اضغط زر التشغيل في مشغل الصوت لبدء التلاوة."));$("#playingLabel").textContent=`الآية ${ay.numberInSurah} — ${ay.surah?.name||"القرآن الكريم"}`;a.onended=()=>{if(repeatEnabled&&repeatRemaining>1){repeatRemaining--;playFromCurrent();return}if(currentAyahIndex<currentAyahs.length-1){currentAyahIndex++;playFromCurrent()}else if(!currentSurah&&currentPage<604){loadPage(currentPage+1).then(()=>playFromCurrent())}};saveBookmark();}
+function playFromCurrent(){if(!currentAyahs.length)return;let a=$("#quranAudio");if(!a)return;let ay=currentAyahs[currentAyahIndex];if(!ay)return;selectAyah(currentAyahIndex);a.src=audioUrl(ay);a.play().catch(()=>alert("اضغط زر التشغيل في مشغل الصوت لبدء التلاوة."));$("#playingLabel").textContent=`الآية ${ay.numberInSurah} — ${ay.surah?.name||"القرآن الكريم"}`;a.onended=async()=>{if(repeatEnabled&&repeatRemaining>1){repeatRemaining--;playFromCurrent();return}if(repeatEnabled){repeatRemaining=3}if(currentAyahIndex<currentAyahs.length-1){currentAyahIndex++;playFromCurrent();return}try{if(currentSurah&&currentSurah<114){await loadSurah(currentSurah+1,1);playFromCurrent()}else if(!currentSurah&&quranMode==="juz"&&currentJuz<30){await loadJuz(currentJuz+1);playFromCurrent()}else if(!currentSurah&&quranMode!=="juz"&&currentPage<604){await loadPage(currentPage+1);playFromCurrent()}else{$("#playingLabel").textContent="انتهت التلاوة"}}catch(e){$("#playingLabel").textContent="تعذر متابعة التلاوة؛ تحقق من الاتصال."}};saveBookmark();}
 function playNextAyah(){if(currentAyahIndex<currentAyahs.length-1){currentAyahIndex++;playFromCurrent()}else quranNext()}
 function toggleRepeat(){repeatEnabled=!repeatEnabled;repeatRemaining=repeatEnabled?3:1;let b=$("#repeatButton");if(b)b.textContent=repeatEnabled?"تكرار الآية: 3 مرات":"تكرار الآية: متوقف";}
 async function showTafsir(globalNumber){let box=$("#tafsirArea");if(!box)return;box.innerHTML='<div class="tafsir-box">جارٍ تحميل التفسير الميسر...</div>';try{let d=await apiJson(`https://api.alquran.cloud/v1/ayah/${globalNumber}/ar.muyassar`);box.innerHTML=`<div class="tafsir-box"><b>التفسير الميسر — ${esc(d.surah.name)}: ${d.numberInSurah}</b><p>${esc(d.text)}</p></div>`}catch(e){box.innerHTML='<div class="notice">تعذر تحميل التفسير حاليًا. حاول مرة أخرى عند توفر الاتصال.</div>'}}
 function saveBookmarkData(obj){try{localStorage.setItem(BOOKMARK_KEY,JSON.stringify(obj))}catch(e){}}
-function saveBookmark(){let a=currentAyahs[currentAyahIndex];if(!a)return;saveBookmarkData({surah:a.surah?.number||currentSurah||null,ayah:a.numberInSurah||1,page:a.page||currentPage,globalAyah:a.number});let box=$("#tafsirArea");if(box)box.innerHTML='<div class="notice">حُفظ موضع القراءة على هذا الجهاز.</div>';}
-async function resumeBookmark(){let b;try{b=JSON.parse(localStorage.getItem(BOOKMARK_KEY)||"null")}catch(e){}if(!b){alert("لا توجد علامة قراءة محفوظة بعد.");return}if(b.surah)await loadSurah(b.surah,b.ayah||1);else if(b.page)await loadPage(b.page);else if(b.juz){quranMode="juz";$("#quranMode").value="juz";changeQuranMode("juz");$("#juzChoice").value=b.juz;await loadJuz(b.juz)}}
+function saveBookmark(){let a=currentAyahs[currentAyahIndex];if(!a)return;saveBookmarkData({mode:currentSurah?"surah":quranMode,surah:a.surah?.number||currentSurah||null,ayah:a.numberInSurah||1,page:a.page||currentPage,juz:a.juz||currentJuz,globalAyah:a.number});let box=$("#tafsirArea");if(box)box.innerHTML='<div class="notice">حُفظ موضع القراءة على هذا الجهاز.</div>';}
+async function resumeBookmark(){let b;try{b=JSON.parse(localStorage.getItem(BOOKMARK_KEY)||"null")}catch(e){}if(!b){alert("لا توجد علامة قراءة محفوظة بعد.");return}if(b.surah){quranMode="surah";$("#quranMode").value="surah";changeQuranMode("surah");let sc=$("#surahChoice");if(sc)sc.value=b.surah;await loadSurah(b.surah,b.ayah||1)}else if(b.juz&&b.mode==="juz"){quranMode="juz";$("#quranMode").value="juz";changeQuranMode("juz");let jc=$("#juzChoice");if(jc)jc.value=b.juz;await loadJuz(b.juz,b.globalAyah||null)}else if(b.page){quranMode="page";$("#quranMode").value="page";changeQuranMode("page");await loadPage(b.page,b.globalAyah||null)}}
 async function searchQuran(){let q=$("#quranSearch").value.trim();if(!q)return;let out=$("#searchResults");out.innerHTML='<div class="card">جارٍ البحث في القرآن الكريم...</div>';try{if(!fullQuranCache)fullQuranCache=await apiJson("https://api.alquran.cloud/v1/quran/quran-uthmani");let hits=[];fullQuranCache.surahs.forEach(s=>s.ayahs.forEach(a=>{if(a.text.includes(q))hits.push({surah:s,ayah:a})}));out.innerHTML=hits.length?`<div class="card"><b>نتائج البحث: ${hits.length}</b>${hits.slice(0,60).map(x=>`<div class="tafsir-box"><b>${esc(x.surah.name)} — الآية ${x.ayah.numberInSurah}</b><p>${esc(x.ayah.text)}</p><button class="action light" onclick="loadSurah(${x.surah.number},${x.ayah.numberInSurah})">انتقل إلى الآية</button></div>`).join("")}</div>`:'<div class="notice">لم نعثر على نتائج مطابقة لهذا النص.</div>'}catch(e){out.innerHTML='<div class="notice">تعذر البحث. تحقق من الإنترنت.</div>'}}
 function showQuranError(){$("#surahReader").innerHTML='<div class="notice">تعذر تحميل المحتوى القرآني. تحقق من اتصال الإنترنت ثم أعد المحاولة.</div>'}
 function renderReminders(){
@@ -193,10 +294,10 @@ function testNotification(){if(!("Notification" in window)||Notification.permiss
 function saveReminders(){let o={};["morning","evening","prayer","sleep"].forEach(k=>o[k]=$("#time-"+k).value);localStorage.setItem(REMINDER_KEY,JSON.stringify(o));scheduleReminders();$("#reminderStatus").textContent="حُفظت المواعيد على هذا الجهاز."}
 async function enableNotifications(){if(!("Notification"in window)){alert("المتصفح لا يدعم إشعارات الويب.");return}let p=await Notification.requestPermission();$("#reminderStatus").textContent=p==="granted"?"تم السماح بالإشعارات. احفظ المواعيد لتفعيل التذكير.":"لم يتم منح إذن الإشعارات." ;if(p==="granted")scheduleReminders()}
 let reminderTimer=null,lastNotice={};
-function scheduleReminders(){if(reminderTimer)clearInterval(reminderTimer);if(!("Notification"in window)||Notification.permission!=="granted")return;let labels={morning:"حان وقت أذكار الصباح",evening:"حان وقت أذكار المساء",prayer:"تذكّر أذكار ما بعد الصلاة",sleep:"حان وقت أذكار النوم"};reminderTimer=setInterval(()=>{let o={};try{o=JSON.parse(localStorage.getItem(REMINDER_KEY)||"{}")}catch(e){}let d=new Date(),hm=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),key=d.toDateString()+hm;Object.keys(labels).forEach(k=>{if(o[k]===hm&&lastNotice[k]!==key){new Notification("إسلام فارس",{body:labels[k],icon:"icon.svg"});lastNotice[k]=key}})},20000)}
+function scheduleReminders(){if(reminderTimer)clearInterval(reminderTimer);if(!("Notification"in window)||Notification.permission!=="granted")return;let labels={morning:"حان وقت أذكار الصباح",evening:"حان وقت أذكار المساء",prayer:"تذكّر أذكار ما بعد الصلاة",sleep:"حان وقت أذكار النوم"};reminderTimer=setInterval(()=>{let o={};try{o=JSON.parse(localStorage.getItem(REMINDER_KEY)||"{}")}catch(e){}let d=new Date(),hm=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),key=d.toDateString()+hm;Object.keys(labels).forEach(k=>{if(o[k]===hm&&lastNotice[k]!==key){try{new Notification("إسلام فارس",{body:labels[k],icon:"icon.svg"});lastNotice[k]=key}catch(e){}}})},20000)}
 function render(){document.querySelectorAll("#navigation [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(data[page])renderDhikr(data[page]);else if(page==="tasbih")renderTasbih();else if(page==="duas")renderDuas();else if(page==="quran")renderQuran();else if(page==="reminders")renderReminders();else renderAbout()}
 $("#navigation").addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(!b)return;page=b.dataset.page;render();window.scrollTo({top:0,behavior:"smooth"})});
-render();scheduleReminders();
+render();scheduleReminders();document.addEventListener("visibilitychange",()=>{if(!document.hidden)scheduleReminders()});
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 </script>
 </body></html>
