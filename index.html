@@ -229,9 +229,15 @@ function renderMushafImagePage(title,subtitle){
  showCurrentTafsir();
 }
 function mushafImageFailed(img){
+ // Try the canonical upstream copy once if the versioned CDN is unavailable.
+ if(img && !img.dataset.upstreamTried){
+  img.dataset.upstreamTried="1";
+  img.src=`https://raw.githubusercontent.com/quran-ws/quran-svg/main/mushafs/hafs/kfqc/svg/${String(currentPage).padStart(3,"0")}.svg`;
+  return;
+ }
  const wrap=img?.parentElement;
  if(!wrap)return;
- wrap.innerHTML=`<div class="notice" style="margin:12px;text-align:center"><b>تعذر تحميل صورة صفحة المصحف.</b><p>لم نعرض النص البديل حتى لا تظهر الآيات بتنسيق مختلف أو بفراغات غير مرغوبة.</p><button class="action" onclick="loadPage(${currentPage},currentAyahs[currentAyahIndex]?.number||null)">إعادة المحاولة</button></div>`;
+ wrap.innerHTML=`<div class="notice" style="margin:12px;text-align:center"><b>تعذر تحميل صورة صفحة المصحف.</b><p>لم نعرض نصًا بديلًا حتى لا يتغير رسم الآيات أو ترتيبها. تحقق من الاتصال ثم أعد المحاولة.</p><button class="action" onclick="loadPage(${currentPage},currentAyahs[currentAyahIndex]?.number||null)">إعادة المحاولة</button></div>`;
 }
 function showCurrentTafsir(){const a=currentAyahs[currentAyahIndex];if(a)showTafsir(a.number)}
 function renderAyahTextCollection(ayahs,title,subtitle){
@@ -298,6 +304,6 @@ function scheduleReminders(){if(reminderTimer)clearInterval(reminderTimer);if(!(
 function render(){document.querySelectorAll("#navigation [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(data[page])renderDhikr(data[page]);else if(page==="tasbih")renderTasbih();else if(page==="duas")renderDuas();else if(page==="quran")renderQuran();else if(page==="reminders")renderReminders();else renderAbout()}
 $("#navigation").addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(!b)return;page=b.dataset.page;render();window.scrollTo({top:0,behavior:"smooth"})});
 render();scheduleReminders();document.addEventListener("visibilitychange",()=>{if(!document.hidden)scheduleReminders()});
-if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js?v=20261224-1").catch(()=>{});
 </script>
 </body></html>
